@@ -1,4 +1,4 @@
-# AI Workflow Setup 🚀
+# AI Automation Development Workflow 🚀
 
 [![CI](https://github.com/zignutstechnolab/ai-automation-development-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/zignutstechnolab/ai-automation-development-workflow/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zignutstechnolab/ai-automation-development-workflow)](https://github.com/zignutstechnolab/ai-automation-development-workflow/releases)
@@ -9,7 +9,7 @@
 > claude plugin marketplace add zignutstechnolab/ai-automation-development-workflow
 > claude plugin install dev-workflow@zignuts-dev-workflow
 > ```
-> Restart Claude, then run `/feature <ticket>`. Details [below](#first-time-setup).
+> Restart Claude, then run `/feature <ticket>`. Details [below](#first-time-setup). Rolling it out to a team? See [Rolling out to your team](#rolling-out-to-your-team).
 
 ![Animated overview of the pipeline: Intake to Ship with two human approval gates](docs/assets/workflow-demo.gif)
 
@@ -21,7 +21,7 @@ This repository contains two parallel implementations of the exact same 9-stage 
 1. 🤖 **Claude Code**: A fully automated, agentic flow that auto-chains each stage and queries for approval inline.
 2. 💻 **GitHub Copilot Chat**: A developer-guided, semi-automated flow where you drive each stage manually with slash commands in your IDE.
 
-The Next.js application in this repository acts as a sandbox for trying out these workflows. The configuration and intelligence live inside [.claude/](.claude/) and [.github/prompts/](.github/prompts/).
+Maintained by **Zignuts Technolab**. The Next.js application in this repository is a sandbox for trying out these workflows. The configuration and intelligence live inside [.claude/](.claude/) and [plugins/dev-workflow/](plugins/dev-workflow/); the Copilot prompts under `.github/prompts/` are [not included yet](#2-loaded-prompts-registry).
 
 ---
 
@@ -91,7 +91,7 @@ If you prefer an IDE-first approach, you can install the **Claude Extension** or
 
 ### 2. Install the Workflow as a Plugin (Use It in Any Project)
 
-The 10 workflow skills are also packaged as the **`dev-workflow`** Claude Code plugin, published through this repo's own marketplace (`zignuts-dev-workflow`). Installing it makes the commands available in **any** project, not just this repo — no need to copy `.claude/skills/` around.
+The 10 workflow skills (plus the standalone `secure-review`) are also packaged as the **`dev-workflow`** Claude Code plugin, published through this repo's own marketplace (`zignuts-dev-workflow`). Installing it makes the commands available in **any** project, not just this repo — no need to copy `.claude/skills/` around.
 
 | File | Purpose |
 | :--- | :--- |
@@ -114,6 +114,29 @@ Size and Risk scoring, which model runs which step, the push-gate config and the
    claude plugin install dev-workflow@zignuts-dev-workflow
    ```
 3. **Restart Claude** so the plugin takes effect.
+
+#### Rolling out to your team
+
+Everyone needs read access to this repo, then one of these:
+
+| Approach | How | Best for |
+| :--- | :--- | :--- |
+| **Each person installs** | Run the two commands in [First-time setup](#first-time-setup) | Individuals, trying it out |
+| **Auto-prompt per project** | Commit the snippet below to the project's `.claude/settings.json`; teammates are asked to install when they trust the folder | Teams, one project at a time |
+| **Enforce org-wide** | An admin puts the same snippet in Claude Code managed settings | Everyone, no opt-in |
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "zignuts-dev-workflow": {
+      "source": { "source": "github", "repo": "zignutstechnolab/ai-automation-development-workflow" }
+    }
+  },
+  "enabledPlugins": { "dev-workflow@zignuts-dev-workflow": true }
+}
+```
+
+> **Migrating from `ai-automation-jira-marketplace`?** This repo replaces the old personal one and the marketplace was renamed. Run `claude plugin uninstall dev-workflow@ai-automation-jira-marketplace`, then follow [First-time setup](#first-time-setup).
 
 #### Getting future updates
 
@@ -178,7 +201,7 @@ Full detail, including the Size/Risk table and usage-limit fallbacks: [docs/AGEN
 
 - Run `claude plugin list` to confirm the version, then restart Claude. Plugin updates only apply after a restart.
 - Remove the plugin with `claude plugin uninstall dev-workflow@zignuts-dev-workflow`, and reinstall with the first-time setup steps above.
-- Tell the maintainer which skill and stage it happened in.
+- [Open an issue](https://github.com/zignutstechnolab/ai-automation-development-workflow/issues/new/choose) and say which skill and stage it happened in.
 
 > 💡 Plugin skills are namespaced by the plugin name, so they may appear as `/dev-workflow:feature`, `/dev-workflow:intake`, etc. Type `/` in Claude to see the exact names available.
 
@@ -186,7 +209,7 @@ Full detail, including the Size/Risk table and usage-limit fallbacks: [docs/AGEN
 
 ### 3. Loaded Skills Registry
 
-This repository comes pre-loaded with **11 custom AI skills** (10 workflow stages plus the standalone `secure-review`) located under [.claude/skills/](.claude/skills/). 
+This repository comes pre-loaded with **11 custom AI skills** (10 workflow stages plus the standalone `secure-review`) located under [.claude/skills/](.claude/skills/). The plugin ships the same skills from [plugins/dev-workflow/skills/](plugins/dev-workflow/skills/); `npm run workflow:sync` keeps the two copies identical.
 
 When you launch `claude` in your terminal or IDE inside this workspace, Claude automatically scans the `.claude/skills/` directory and registers each folder as a custom slash command.
 
@@ -331,3 +354,7 @@ To get the most out of these AI agents and prompts, the repository follows these
 - **No Early Commits**: `/implement` leaves changes uncommitted in the working tree. Only `/ship` performs a `git commit`.
 - **Citing Code**: The AI must always cite files and line ranges (e.g., `app/page.tsx:L10-L15`) instead of giving vague descriptions.
 - **Rules of the Road**: Both Claude and Copilot ingest [AGENTS.md](AGENTS.md) / [CLAUDE.md](CLAUDE.md) for local repository context and Next.js design guidelines.
+
+## 🤝 Contributing & License
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch, sync, lint and version-bump steps, [SECURITY.md](SECURITY.md) to report a vulnerability, and [CHANGELOG.md](CHANGELOG.md) for release notes. Licensed under [MIT](LICENSE).
