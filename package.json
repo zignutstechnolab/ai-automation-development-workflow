@@ -9,8 +9,7 @@
     "lint": "eslint",
     "workflow:sync": "node scripts/sync-workflow.mjs",
     "workflow:check": "node scripts/sync-workflow.mjs --check",
-    "workflow:test": "node plugins/dev-workflow/hooks/restrict-protected-push.mjs --selftest",
-    "secure-review:test": "python3 plugins/dev-workflow/skills/secure-review/scripts/secure_review.py selftest"
+    "workflow:test": "node plugins/dev-workflow/hooks/restrict-protected-push.mjs --selftest"
   },
   "dependencies": {
     "next": "16.2.6",

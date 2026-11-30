@@ -48,7 +48,6 @@ Not part of `/feature`; run them yourself when you want them. Claude never start
 
 | Skill | What it does |
 |-------|--------------|
-| [`/secure-review`](.claude/skills/secure-review/SKILL.md) | Security review for Next.js, React, Node, Python and PHP projects: pinned scanners plus a verified AI review, with an OWASP-mapped HTML report for clients. `diff` (default), `full` or `deps` |
 
 ## Conventions
 

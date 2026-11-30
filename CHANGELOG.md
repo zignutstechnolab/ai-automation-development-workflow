@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-30
+
+### Removed
+- `/secure-review` skill and its scanner script, checklists, CI step and `secure-review:test` script. It now lives in its own repository.
+
+### Changed
+- Marketplace renamed to `zignuts-dev-workflow`; repository moved to `zignutstechnolab/ai-automation-development-workflow`.
+
 ## [1.3.5] - 2026-10-30
 
 ### Changed
