@@ -160,7 +160,7 @@ Whenever the workflow is updated in this repo:
 **Check you are on the new version:**
 
 ```bash
-claude plugin list        # dev-workflow should show Version: 1.4.0
+claude plugin list        # dev-workflow should show Version: 1.4.1
 ```
 
 #### What's new in v1.1.0
