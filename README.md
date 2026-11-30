@@ -163,15 +163,7 @@ Whenever the workflow is updated in this repo:
 claude plugin list        # dev-workflow should show Version: 1.4.0
 ```
 
-#### What's new in v1.4.0
-
-| What you will notice | Why it matters |
-| :--- | :--- |
-| `/secure-review` is removed from this plugin | The security review now lives in its own repository. Update the plugin and the command disappears; nothing else changes |
-
-Unchanged: every other workflow skill, agent and gate from v1.3.5.
-
-#### What was new in v1.1.0
+#### What's new in v1.1.0
 
 | What you will notice | Why it matters |
 | :--- | :--- |
