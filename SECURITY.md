@@ -12,7 +12,7 @@
 Please **do not open a public issue** for security problems.
 
 Report privately through GitHub: **Security tab → Report a vulnerability**
-([direct link](https://github.com/pruthvidarji1993/ai-automation-jira/security/advisories/new)).
+([direct link](https://github.com/zignutstechnolab/ai-automation-development-workflow/security/advisories/new)).
 
 Include:
 - the affected component (skill, agent, hook, prompt or config file) and version

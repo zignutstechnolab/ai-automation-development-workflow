@@ -1,13 +1,13 @@
 # AI Workflow Setup 🚀
 
-[![CI](https://github.com/pruthvidarji1993/ai-automation-jira/actions/workflows/ci.yml/badge.svg)](https://github.com/pruthvidarji1993/ai-automation-jira/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/pruthvidarji1993/ai-automation-jira)](https://github.com/pruthvidarji1993/ai-automation-jira/releases)
+[![CI](https://github.com/zignutstechnolab/ai-automation-development-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/zignutstechnolab/ai-automation-development-workflow/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/zignutstechnolab/ai-automation-development-workflow)](https://github.com/zignutstechnolab/ai-automation-development-workflow/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > **Quick start (Claude Code):**
 > ```bash
-> claude plugin marketplace add pruthvidarji1993/ai-automation-jira
-> claude plugin install dev-workflow@ai-automation-jira-marketplace
+> claude plugin marketplace add zignutstechnolab/ai-automation-development-workflow
+> claude plugin install dev-workflow@zignuts-dev-workflow
 > ```
 > Restart Claude, then run `/feature <ticket>`. Details [below](#first-time-setup).
 
@@ -91,11 +91,11 @@ If you prefer an IDE-first approach, you can install the **Claude Extension** or
 
 ### 2. Install the Workflow as a Plugin (Use It in Any Project)
 
-The 10 workflow skills are also packaged as the **`dev-workflow`** Claude Code plugin, published through this repo's own marketplace (`ai-automation-jira-marketplace`). Installing it makes the commands available in **any** project, not just this repo — no need to copy `.claude/skills/` around.
+The 10 workflow skills are also packaged as the **`dev-workflow`** Claude Code plugin, published through this repo's own marketplace (`zignuts-dev-workflow`). Installing it makes the commands available in **any** project, not just this repo — no need to copy `.claude/skills/` around.
 
 | File | Purpose |
 | :--- | :--- |
-| [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) | Declares the `ai-automation-jira-marketplace` marketplace and the plugins it offers |
+| [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) | Declares the `zignuts-dev-workflow` marketplace and the plugins it offers |
 | [plugins/dev-workflow/.claude-plugin/plugin.json](plugins/dev-workflow/.claude-plugin/plugin.json) | Plugin manifest for `dev-workflow` |
 | [plugins/dev-workflow/skills/](plugins/dev-workflow/skills/) | The skills shipped in the plugin |
 | [plugins/dev-workflow/agents/](plugins/dev-workflow/agents/) | Four model-routed subagents: `lead`, `scout`, `reviewer`, `reviewer-deep` |
@@ -107,11 +107,11 @@ Size and Risk scoring, which model runs which step, the push-gate config and the
 
 1. Add the marketplace:
    ```bash
-   claude plugin marketplace add pruthvidarji1993/ai-automation-jira
+   claude plugin marketplace add zignutstechnolab/ai-automation-development-workflow
    ```
 2. Install the plugin:
    ```bash
-   claude plugin install dev-workflow@ai-automation-jira-marketplace
+   claude plugin install dev-workflow@zignuts-dev-workflow
    ```
 3. **Restart Claude** so the plugin takes effect.
 
@@ -121,11 +121,11 @@ Whenever the workflow is updated in this repo:
 
 1. Re-sync the cached marketplace with the latest changes:
    ```bash
-   claude plugin marketplace update ai-automation-jira-marketplace
+   claude plugin marketplace update zignuts-dev-workflow
    ```
 2. Update the installed plugin:
    ```bash
-   claude plugin update dev-workflow@ai-automation-jira-marketplace
+   claude plugin update dev-workflow@zignuts-dev-workflow
    ```
 3. Restart Claude to load the new version.
 
@@ -177,7 +177,7 @@ Full detail, including the Size/Risk table and usage-limit fallbacks: [docs/AGEN
 #### If something looks off
 
 - Run `claude plugin list` to confirm the version, then restart Claude. Plugin updates only apply after a restart.
-- Remove the plugin with `claude plugin uninstall dev-workflow@ai-automation-jira-marketplace`, and reinstall with the first-time setup steps above.
+- Remove the plugin with `claude plugin uninstall dev-workflow@zignuts-dev-workflow`, and reinstall with the first-time setup steps above.
 - Tell the maintainer which skill and stage it happened in.
 
 > 💡 Plugin skills are namespaced by the plugin name, so they may appear as `/dev-workflow:feature`, `/dev-workflow:intake`, etc. Type `/` in Claude to see the exact names available.
